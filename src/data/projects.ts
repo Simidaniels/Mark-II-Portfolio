@@ -505,6 +505,77 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "iea-archives",
+    index: "08",
+    name: "I.E.A. Archives",
+    category: "Independent Product / Interactive 3D Experience",
+    year: "2026",
+    status: "live",
+    tagline: "Beyond the boundaries of known existence.",
+    summary:
+      "An immersive interdimensional exploration platform built around a fictional exploration agency — combining interactive 3D environments, classified archives, extraterrestrial encounters and a living Omniverse Core in one cinematic web experience.",
+    positioning:
+      "An independent interactive product that frames a fictional interdimensional agency as an explorable digital world — part archive, part expedition, part living 3D interface.",
+    audience:
+      "Curious explorers drawn to science-fiction worldbuilding, interactive 3D web experiences, and immersive digital storytelling beyond conventional portfolio or product sites.",
+    role: "Design & development (independent product)",
+    collaboration: "Solo",
+    stack: ["Next.js", "React", "Three.js", "React Three Fiber", "Babylon.js", "TypeScript", "WebGL"],
+    liveUrl: "https://iea-archives.onrender.com/",
+    image: "/images/iea/iea-plate.svg",
+    heroVariant: "bleed",
+    accent: "#f2a93b",
+    caseStudy: {
+      problem:
+        "Most web experiences present science-fiction as static imagery or linear storytelling. I.E.A. Archives set out to make a fictional universe feel operable — a place you can enter, navigate and read like a classified system, where worldbuilding and interface become the same thing.",
+      roleDetail:
+        "Solo independent product: concept direction, interface design and web development. I shaped the I.E.A. identity as a coherent system — its language, visual register and interactive structure — so the experience reads as a believable agency archive rather than a single landing page.",
+      contributions: [
+        "Defined the I.E.A. product identity — a classified interdimensional agency with its own visual language, tone and navigation logic",
+        "Designed the Omniverse Core as the living centrepiece of the experience — a focal 3D presence that anchors the archive's atmosphere",
+        "Structured the archive around explorable realms: classified records, extraterrestrial exploration, dimensional gateways and expedition narratives",
+        "Built the experience as a web-native 3D product, combining cinematic interface design with real-time interactive environments",
+        "Composed the launch narrative around THE WAYFARER: FIRST CONTACT as an entry point into the wider archive",
+      ],
+      architecture: [
+        "Next.js + React + TypeScript application foundation for routing, interface composition and delivery",
+        "Real-time 3D rendering on the web via WebGL, using Three.js / React Three Fiber and Babylon.js for interactive scene work",
+        "Component-driven interface layered over immersive 3D environments — UI and world presented as one system",
+        "Visual system built around deep-space blacks, gold/orange core energy and restrained cyan holographic accents",
+        "Deployed as a live independent web experience at iea-archives.onrender.com",
+      ],
+      features: [
+        "Immersive 3D environments rendered in real time in the browser",
+        "The Omniverse Core — a living, animated centrepiece at the heart of the archive",
+        "Classified archive structure for interdimensional records and discoveries",
+        "Extraterrestrial exploration and dimensional gateway experiences",
+        "THE WAYFARER: FIRST CONTACT — a narrative expedition entry into the archive",
+        "Cinematic science-fiction interface language with holographic visual direction",
+      ],
+      proposed: [
+        "Expanded archive entries with deeper expedition logs and classified dossiers",
+        "Additional dimensional realms and traversable gateway destinations",
+        "Richer encounter records and specimen-style extraterrestrial profiles",
+        "Ambient audio and transmission layers to deepen immersion",
+        "Progressive worldbuilding releases as new archive chapters open",
+      ],
+      challenges: [
+        {
+          challenge:
+            "Balancing cinematic 3D atmosphere with a usable web interface — immersion collapses if navigation becomes unclear.",
+          solution:
+            "Anchor the experience around a clear central artefact (the Omniverse Core) and a readable archive structure, so spectacle supports orientation rather than replacing it.",
+        },
+        {
+          challenge:
+            "Making a fictional agency feel coherent across visuals, naming and interaction — not just a themed page.",
+          solution:
+            "Treat the project as a product system: consistent terminology (archives, gateways, contact), a disciplined colour signal (gold core, cyan instrument accents) and one unified interface language.",
+        },
+      ],
+    },
+  }
 ];
 
 export const featuredProject =

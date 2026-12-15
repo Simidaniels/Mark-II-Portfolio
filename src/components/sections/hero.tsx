@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { ArrowDown, ArrowDownRight, Download, MapPin } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import { useWebGLSupported } from "@/hooks/use-webgl-supported";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { SceneErrorBoundary, CoreFallback } from "@/components/three/scene-error-boundary";
 import { Button } from "@/components/ui/button";
 import { Mascot } from "@/components/sections/mascot";
@@ -17,6 +18,7 @@ const HeroScene = dynamic(() => import("@/three/scenes/hero-scene"), {
 export function Hero() {
   const reduce = useReducedMotion();
   const webgl = useWebGLSupported();
+  const showMascot = useMediaQuery("(min-width: 1024px)");
   const rootRef = useRef<HTMLElement>(null);
 
   // Coordinated entrance choreography — GSAP owns these elements;
@@ -87,10 +89,10 @@ export function Hero() {
       <div aria-hidden className="stage-glow pointer-events-none absolute inset-0" />
 
       {/* ── Mascot — the MARK II identity ─────────────────────── */}
-      <Mascot scrollTarget={rootRef} />
+      {showMascot && <Mascot scrollTarget={rootRef} />}
 
       {/* ── Copy ──────────────────────────────────────────────── */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-24 pt-2 sm:px-6 sm:pt-6 lg:px-10 lg:pb-28 lg:pt-32">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 pb-24 pt-24 sm:px-6 sm:pt-28 lg:px-10 lg:pb-28 lg:pt-32">
         <div className="max-w-3xl">
           <p data-hero="label" className="tech-label flex items-center gap-3">
             <span className="inline-block h-px w-10 bg-accent" aria-hidden />

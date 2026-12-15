@@ -77,6 +77,7 @@ function CaseHero({ project }: { project: Project }) {
           fill
           priority
           sizes="100vw"
+          unoptimized={image.endsWith(".svg")}
           className="object-cover object-[50%_20%]"
         />
         <div
@@ -121,6 +122,7 @@ function CaseHero({ project }: { project: Project }) {
             alt={`${project.name} — editorial imagery`}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
+            unoptimized={image.endsWith(".svg")}
             className="object-cover object-[50%_12%]"
             priority
           />
@@ -148,6 +150,7 @@ function CaseHero({ project }: { project: Project }) {
           alt={`${project.name} — hero imagery`}
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
+          unoptimized={(image ?? "").endsWith(".svg")}
           className="object-cover object-[50%_30%]"
           priority
         />
@@ -170,7 +173,38 @@ export default async function CaseStudyPage({
   const prev = projects[(position - 1 + projects.length) % projects.length];
   const next = projects[(position + 1) % projects.length];
   const isConcept = project.liveUrl?.startsWith("/concepts/");
-  const isNova = slug !== "design-brooks";
+  const novaSlugs = new Set([
+    "nova-crypto",
+    "nova-sport",
+    "nova-bike",
+    "nova-fashion",
+    "novaleap",
+    "nova-finance",
+  ]);
+  const isNova = novaSlugs.has(slug);
+  const isDesignBrooks = slug === "design-brooks";
+  const isIea = slug === "iea-archives";
+  const collectionHref = isNova
+    ? "/collections/nova-core"
+    : isDesignBrooks
+      ? "/collections/design-brooks"
+      : isIea
+        ? "/collections/iea-archives"
+        : "/#projects";
+  const collectionLabel = isNova
+    ? "Nova Core"
+    : isDesignBrooks
+      ? "Client Work"
+      : isIea
+        ? "I.E.A. Archives"
+        : "Exhibits";
+  const backLabel = isNova
+    ? "Back to Nova Core"
+    : isDesignBrooks
+      ? "Back to Design Brooks"
+      : isIea
+        ? "Back to I.E.A. Archives"
+        : "Back to gallery";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -200,8 +234,8 @@ export default async function CaseStudyPage({
             </li>
             <li aria-hidden className="text-muted">/</li>
             <li>
-              <Link href="/collections/nova-core" className="transition-colors hover:text-accent">
-                {isNova ? "Nova Core" : "Client Work"}
+              <Link href={collectionHref} className="transition-colors hover:text-accent">
+                {collectionLabel}
               </Link>
             </li>
             <li aria-hidden className="text-muted">/</li>
@@ -210,11 +244,11 @@ export default async function CaseStudyPage({
             </li>
           </ol>
           <Link
-            href="/collections/nova-core"
+            href={collectionHref}
             className="inline-flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-fog transition-colors hover:text-accent"
           >
             <ArrowLeft size={14} aria-hidden />
-            Back to Nova Core
+            {backLabel}
           </Link>
         </nav>
 
@@ -299,7 +333,9 @@ export default async function CaseStudyPage({
                 ))}
               </ul>
               <p className="mt-3 font-mono text-[0.52rem] uppercase tracking-[0.2em] text-muted">
-                Verified — everything above is implemented in the live concept
+                {isConcept
+                  ? "Verified — everything above is implemented in the live concept"
+                  : "Verified — core experience pillars and implemented product elements"}
               </p>
             </Block>
 
@@ -316,7 +352,7 @@ export default async function CaseStudyPage({
                 ))}
               </ul>
               <p className="mt-3 font-mono text-[0.52rem] uppercase tracking-[0.2em] text-muted">
-                Concept — proposed capabilities, not yet built. Nothing above is claimed as existing.
+                Proposed direction — not yet built. Nothing above is claimed as existing.
               </p>
             </Block>
 
@@ -329,11 +365,16 @@ export default async function CaseStudyPage({
                       alt={`${project.name} — product imagery`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 66vw"
+                      unoptimized={project.secondaryImage.endsWith(".svg")}
                       className="object-cover object-[50%_30%] transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                     />
                   </div>
                   <figcaption className="border-t border-line bg-charcoal px-4 py-2.5 font-mono text-[0.52rem] uppercase tracking-[0.22em] text-muted">
-                    Licensed photography · Pexels License · product atmosphere study
+                    {isIea
+                      ? "Original visual treatment · I.E.A. Archives identity plate"
+                      : isDesignBrooks
+                        ? "Project imagery · Design Brooks"
+                        : "Licensed photography · Pexels License · product atmosphere study"}
                   </figcaption>
                 </figure>
               </Block>
@@ -448,8 +489,13 @@ export default async function CaseStudyPage({
             <div className="border border-line bg-charcoal p-6">
               <p className="font-mono text-[0.55rem] uppercase leading-relaxed tracking-[0.24em] text-muted">
                 <Grid3X3 size={13} className="mr-1 inline-block -translate-y-px text-accent" aria-hidden />
-                Part of NOVA CORE — six concept systems. All products ship with a
-                working demo and an honest build/proposed map.
+                {isNova
+                  ? "Part of NOVA CORE — six concept systems. All products ship with a working demo and an honest build/proposed map."
+                  : isDesignBrooks
+                    ? "Client work — a shipped production product built for Design Brooks, documented with an honest capability map."
+                    : isIea
+                      ? "Independent product — a live immersive 3D web experience, presented here as a flagship project case study."
+                      : "Selected project — documented with an honest build and direction map."}
               </p>
             </div>
           </aside>
