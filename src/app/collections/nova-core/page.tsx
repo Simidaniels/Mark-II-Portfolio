@@ -12,6 +12,14 @@ export const metadata: Metadata = {
 };
 
 const FEATURED = ["nova-crypto", "nova-bike", "novaleap"];
+const NOVA_SLUGS = new Set([
+  "nova-crypto",
+  "nova-sport",
+  "nova-bike",
+  "nova-fashion",
+  "novaleap",
+  "nova-finance",
+]);
 
 function Cover({
   src,
@@ -52,7 +60,7 @@ function Cover({
 }
 
 export default function NovaCorePage() {
-  const all = projects.filter((p) => p.slug !== "design-brooks");
+  const all = projects.filter((p) => NOVA_SLUGS.has(p.slug));
   const featured = FEATURED.map((slug) => all.find((p) => p.slug === slug)!).filter(Boolean);
   const library = all.filter((p) => !FEATURED.includes(p.slug));
 

@@ -1,13 +1,13 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import { projects } from "@/data/projects";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import type { Project } from "@/types";
 import { cn } from "@/lib/utils";
 
-/* ── Collection card ─────────────────────────────────────────── */
+/* ── Collection card ─────────────────────────────────────────────── */
 function CollectionCard({
   eyebrow,
   title,
@@ -88,7 +88,99 @@ function CollectionCard({
   );
 }
 
-/* ── Compact library tile ────────────────────────────────────── */
+/* ── I.E.A. Archives flagship card ───────────────────────────────── */
+function IeaFlagshipCard() {
+  return (
+    <div className="group relative flex min-h-[26rem] flex-col overflow-hidden border border-[#f2a93b]/20 bg-[#070a10] transition-colors duration-500 hover:border-[#f2a93b]/45 sm:min-h-[34rem] lg:min-h-[38rem]">
+      <Image
+        src="/images/iea/iea-plate.svg"
+        alt="I.E.A. Archives — interdimensional archive visual identity"
+        fill
+        priority={false}
+        sizes="100vw"
+        unoptimized
+        className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.02]"
+        style={{ objectPosition: "50% 45%" }}
+      />
+      {/* cinematic overlays */}
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(5,7,11,0.18) 0%, rgba(5,7,11,0.10) 28%, rgba(5,7,11,0.62) 62%, rgba(5,7,11,0.96) 100%), linear-gradient(90deg, rgba(5,7,11,0.78) 0%, rgba(5,7,11,0.35) 42%, rgba(5,7,11,0.10) 72%, rgba(5,7,11,0.45) 100%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-60 mix-blend-screen"
+        style={{
+          background:
+            "radial-gradient(ellipse 45% 55% at 50% 42%, rgba(242,169,59,0.22) 0%, rgba(242,169,59,0.0) 70%)",
+        }}
+      />
+
+      <div className="relative mt-auto grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-end lg:gap-10 lg:p-10">
+        <div className="lg:col-span-7">
+          <p className="font-mono text-[0.55rem] uppercase tracking-[0.3em] text-[#f2a93b]">
+            FLAGSHIP INDEPENDENT PROJECT — INTERACTIVE 3D EXPERIENCE
+          </p>
+          <h3 className="mt-3 font-display text-5xl font-bold uppercase leading-[0.88] tracking-tight text-[#f3efe8] sm:text-7xl lg:text-8xl">
+            I.E.A.
+            <br />
+            <span className="text-[#f2a93b]">Archives.</span>
+          </h3>
+          <p className="mt-4 max-w-xl font-mono text-[0.68rem] uppercase tracking-[0.22em] text-[#7de7f5]/85">
+            Beyond the boundaries of known existence.
+          </p>
+          <p className="mt-4 max-w-2xl text-[0.9rem] leading-relaxed text-[#d6d2cb]/85 sm:text-[0.95rem]">
+            An immersive interdimensional exploration platform built around a fictional
+            exploration agency — interactive 3D environments, classified archives,
+            extraterrestrial exploration, dimensional gateways and a living Omniverse Core.
+          </p>
+
+          <ul className="mt-5 flex flex-wrap gap-1.5">
+            {["Next.js", "React", "Three.js / R3F", "Babylon.js", "TypeScript", "WebGL"].map((t) => (
+              <li
+                key={t}
+                className="rounded-full border border-[#f2a93b]/25 bg-black/40 px-2.5 py-1 font-mono text-[0.52rem] uppercase tracking-[0.14em] text-[#f3efe8]/90 backdrop-blur-sm"
+              >
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-5 lg:justify-self-end">
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col lg:items-stretch">
+            <a
+              href="https://iea-archives.onrender.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f2a93b] px-7 py-3.5 font-mono text-[0.66rem] font-bold uppercase tracking-[0.2em] text-[#0a0a08] transition hover:bg-[#ffbf5f]"
+              aria-label="Explore I.E.A. Archives (opens in a new tab)"
+            >
+              Explore Project
+              <ExternalLink size={14} aria-hidden />
+            </a>
+            <Link
+              href="/projects/iea-archives"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[#7de7f5]/35 bg-black/20 px-7 py-3.5 font-mono text-[0.66rem] uppercase tracking-[0.2em] text-[#e9f8fb] backdrop-blur-sm transition-colors hover:border-[#7de7f5]/70 hover:text-[#7de7f5]"
+            >
+              View Case Study
+              <ArrowRight size={14} aria-hidden />
+            </Link>
+          </div>
+          <p className="mt-4 font-mono text-[0.52rem] uppercase tracking-[0.22em] text-[#d6d2cb]/55">
+            Live independent product · opens in a new tab
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Compact library tile ────────────────────────────────────────── */
 function LibraryTile({ project }: { project: Project }) {
   return (
     <Link
@@ -103,6 +195,7 @@ function LibraryTile({ project }: { project: Project }) {
             alt={`${project.name} cover`}
             fill
             sizes="(max-width: 768px) 33vw, 14vw"
+            unoptimized={project.image.endsWith(".svg")}
             className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-110"
           />
         ) : (
@@ -151,15 +244,22 @@ export function Projects() {
           />
           <Reveal className="max-w-xs pb-2" y={20}>
             <p className="text-sm leading-relaxed text-fog">
-              Two bodies of work: the NOVA product family — six engineered
-              concept systems — and DESIGN BROOKS, a real client product
-              live in production.
+              Three bodies of work: I.E.A. Archives — an immersive independent
+              3D product — the NOVA concept family, and DESIGN BROOKS, a live
+              client platform.
             </p>
           </Reveal>
         </div>
 
-        {/* ── Collections row ─────────────────────────────── */}
-        <div className="mt-10 grid gap-4 sm:gap-5 lg:grid-cols-12">
+        {/* ── Flagship: I.E.A. Archives ─────────────────────────── */}
+        <div className="mt-10">
+          <Reveal y={44}>
+            <IeaFlagshipCard />
+          </Reveal>
+        </div>
+
+        {/* ── Collections row ───────────────────────────────────── */}
+        <div className="mt-4 grid gap-4 sm:gap-5 lg:grid-cols-12">
           <Reveal className="flex lg:col-span-7" y={44}>
             <CollectionCard
               eyebrow="COLLECTION 01 — THE NOVA FAMILY"
@@ -190,13 +290,13 @@ export function Projects() {
           </Reveal>
         </div>
 
-        {/* ── Full library strip ─────────────────────────────── */}
+        {/* ── Full library strip ─────────────────────────────────── */}
         <div className="mt-8">
           <p className="tech-label flex items-center justify-between">
             <span>FULL LIBRARY — INDIVIDUAL EXHIBITS</span>
-            <span className="text-accent">07</span>
+            <span className="text-accent">{String(projects.length).padStart(2, "0")}</span>
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-7">
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-8">
             {projects.map((project) => (
               <LibraryTile key={project.slug} project={project} />
             ))}

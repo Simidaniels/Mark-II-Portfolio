@@ -1,0 +1,142 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="I.E.A. Archives visual plate">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#141b2e"/>
+      <stop offset="55%" stop-color="#0a0e18"/>
+      <stop offset="100%" stop-color="#05070b"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe6a3" stop-opacity="0.95"/>
+      <stop offset="18%" stop-color="#f6b34a" stop-opacity="0.85"/>
+      <stop offset="42%" stop-color="#d9771e" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#d9771e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7de7f5" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#7de7f5" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse">
+      <path d="M 90 0 L 0 0 0 90" fill="none" stroke="#8fd7ff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <pattern id="gridFine" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M 18 0 L 0 0 0 18" fill="none" stroke="#8fd7ff" stroke-opacity="0.025" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="scan" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#gridFine)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <!-- subtle horizon / atmosphere -->
+  <ellipse cx="800" cy="470" rx="720" ry="220" fill="#1a2742" fill-opacity="0.35" filter="url(#softGlow)"/>
+  <ellipse cx="800" cy="520" rx="900" ry="90" fill="#5ad7ff" fill-opacity="0.05" filter="url(#softGlow)"/>
+
+  <!-- orbital rings -->
+  <g fill="none" stroke-linecap="round">
+    <ellipse cx="800" cy="430" rx="360" ry="120" stroke="#7de7f5" stroke-opacity="0.18" stroke-width="1"/>
+    <ellipse cx="800" cy="430" rx="360" ry="120" stroke="#7de7f5" stroke-opacity="0.08" stroke-width="8"/>
+    <ellipse cx="800" cy="430" rx="250" ry="82" stroke="#f6b34a" stroke-opacity="0.22" stroke-width="1"/>
+    <ellipse cx="800" cy="430" rx="470" ry="160" stroke="#7de7f5" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="6 14"/>
+    <circle cx="800" cy="430" r="165" stroke="#f6b34a" stroke-opacity="0.16" stroke-width="1"/>
+    <circle cx="800" cy="430" r="165" stroke="#f6b34a" stroke-opacity="0.06" stroke-width="10"/>
+    <circle cx="800" cy="430" r="105" stroke="#ffd28a" stroke-opacity="0.20" stroke-width="1" stroke-dasharray="2 10"/>
+  </g>
+
+  <!-- outer ticks -->
+  <g stroke="#7de7f5" stroke-opacity="0.25" stroke-width="1">
+    <line x1="800" y1="235" x2="800" y2="255"/>
+    <line x1="800" y1="605" x2="800" y2="625"/>
+    <line x1="605" y1="430" x2="625" y2="430"/>
+    <line x1="975" y1="430" x2="995" y2="430"/>
+  </g>
+  <g stroke="#f6b34a" stroke-opacity="0.35" stroke-width="1.5">
+    <line x1="300" y1="430" x2="340" y2="430"/>
+    <line x1="1260" y1="430" x2="1300" y2="430"/>
+  </g>
+
+  <!-- core glow -->
+  <ellipse cx="800" cy="430" rx="280" ry="240" fill="url(#core2)" filter="url(#softGlow)"/>
+  <ellipse cx="800" cy="430" rx="220" ry="190" fill="url(#core)" filter="url(#softGlow)"/>
+  <circle cx="800" cy="430" r="78" fill="url(#core)" filter="url(#glow)"/>
+  <circle cx="800" cy="430" r="34" fill="#fff2c9" fill-opacity="0.95"/>
+  <circle cx="800" cy="430" r="18" fill="#fffaf0"/>
+
+  <!-- core facets / glyph -->
+  <g filter="url(#glow)">
+    <polygon points="800,350 868,390 868,470 800,510 732,470 732,390" fill="#f6b34a" fill-opacity="0.08" stroke="#ffd28a" stroke-opacity="0.9" stroke-width="1.5"/>
+    <polygon points="800,372 846,400 846,460 800,488 754,460 754,400" fill="#ffcc73" fill-opacity="0.10" stroke="#ffe6a3" stroke-opacity="0.7" stroke-width="1"/>
+    <path d="M800 350 L800 510 M732 390 L868 470 M868 390 L732 470" stroke="#ffe6a3" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+
+  <!-- orbiting nodes -->
+  <g fill="#7de7f5">
+    <circle cx="1160" cy="430" r="4" fill-opacity="0.9"/>
+    <circle cx="440" cy="430" r="3" fill-opacity="0.7"/>
+    <circle cx="1045" cy="354" r="2.5" fill="#ffd28a" fill-opacity="0.9"/>
+    <circle cx="555" cy="506" r="2.5" fill="#ffd28a" fill-opacity="0.8"/>
+    <circle cx="980" cy="548" r="2" fill-opacity="0.7"/>
+  </g>
+
+  <!-- star field -->
+  <g fill="#d7f3ff">
+    <circle cx="140" cy="120" r="1.5" fill-opacity="0.7"/>
+    <circle cx="260" cy="220" r="1" fill-opacity="0.5"/>
+    <circle cx="430" cy="140" r="1.2" fill-opacity="0.45"/>
+    <circle cx="1210" cy="160" r="1.5" fill-opacity="0.6"/>
+    <circle cx="1380" cy="260" r="1" fill-opacity="0.45"/>
+    <circle cx="1470" cy="140" r="1.3" fill-opacity="0.55"/>
+    <circle cx="180" cy="700" r="1" fill-opacity="0.35"/>
+    <circle cx="350" cy="760" r="1.4" fill-opacity="0.4"/>
+    <circle cx="1280" cy="730" r="1.2" fill-opacity="0.4"/>
+    <circle cx="1440" cy="640" r="1" fill-opacity="0.35"/>
+    <circle cx="1080" cy="210" r="1" fill-opacity="0.35"/>
+    <circle cx="560" cy="250" r="1" fill-opacity="0.3"/>
+  </g>
+
+  <!-- frame corners -->
+  <g stroke="#7de7f5" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+    <path d="M70 120 L70 70 L120 70"/>
+    <path d="M1480 70 L1530 70 L1530 120"/>
+    <path d="M70 780 L70 830 L120 830"/>
+    <path d="M1480 830 L1530 830 L1530 780"/>
+  </g>
+
+  <!-- labels -->
+  <g font-family="monospace" fill="#8fd7ff" fill-opacity="0.7" letter-spacing="6">
+    <text x="120" y="110" font-size="14">I.E.A. // INTERDIMENSIONAL EXPLORATION AGENCY</text>
+    <text x="120" y="815" font-size="13">OMNIVERSE CORE / LIVE SIGNAL</text>
+    <text x="1175" y="815" font-size="13">ARCHIVE NODE 01</text>
+  </g>
+
+  <!-- center title -->
+  <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">
+    <text x="800" y="700" font-size="72" fill="#f3efe8" letter-spacing="8">I.E.A. ARCHIVES</text>
+    <text x="800" y="745" font-size="18" fill="#f6b34a" fill-opacity="0.9" letter-spacing="10" font-family="monospace">BEYOND THE BOUNDARIES OF KNOWN EXISTENCE</text>
+  </g>
+
+  <!-- scan line -->
+  <rect x="0" y="360" width="1600" height="160" fill="url(#scan)" opacity="0.35"/>
+
+  <!-- vignette -->
+  <radialGradient id="vig" cx="50%" cy="45%" r="65%">
+    <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.72"/>
+  </radialGradient>
+  <rect width="1600" height="900" fill="url(#vig)"/>
+</svg>
